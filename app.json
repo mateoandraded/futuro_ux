@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Futuro",
+    "slug": "futuro-unified",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/brand/logo-mark.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#ffffff",
+    "splash": {
+      "image": "./assets/brand/logo-full-white.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#05054f"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.futuro.app"
+    },
+    "android": {
+      "package": "com.futuro.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand/logo-mark.png",
+        "backgroundColor": "#05054f"
+      }
+    },
+    "scheme": "futuro"
+  }
+}
