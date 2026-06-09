@@ -23,6 +23,11 @@
         "backgroundColor": "#05054f"
       }
     },
-    "scheme": "futuro"
+    "scheme": "futuro",
+    "extra": {
+      "eas": {
+        "projectId": "952536c7-1b29-430d-9b89-e0b3f499f324"
+      }
+    }
   }
 }

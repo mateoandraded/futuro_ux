@@ -21,7 +21,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
-import PagerView from 'react-native-pager-view';
+import PagerView from './src/components/Pager';
 import Animated, { useSharedValue, useAnimatedStyle } from 'react-native-reanimated';
 
 import { C, money, useTheme, useThemeMode, ThemeProvider } from './src/theme';
@@ -186,6 +186,9 @@ function MainApp({ onLogout }) {
   const openInvest = useCallback((target) => setInvestTarget(target), []);
   const goMovements = useCallback(() => push({ screen: 'movements' }), [push]);
   const goOrders = useCallback(() => push({ screen: 'orders' }), [push]);
+  // The onboarding/login screens are designed light-only; make sure logging out
+  // always returns the app to the light theme so they never render dark text.
+  const handleLogout = useCallback(() => { setMode('light'); onLogout(); }, [setMode, onLogout]);
 
   // Memoize each page so a tab change re-renders cheaply (the bar updates
   // instantly) and PagerView doesn't re-layout its children mid-animation.
@@ -234,13 +237,13 @@ function MainApp({ onLogout }) {
   const ProfilePage = useMemo(() => (
     <View key="profile" style={{ flex: 1 }}>
       <ProfileScreen
-        go={goToTab} onLogout={onLogout} onNotifications={openNotif}
+        go={goToTab} onLogout={handleLogout} onNotifications={openNotif}
         onMovements={goMovements} onOrders={goOrders} onToast={showToast}
         onNavigate={(screen) => push({ screen })}
         mode={mode} onSetMode={setMode}
       />
     </View>
-  ), [goToTab, onLogout, openNotif, goMovements, goOrders, showToast, push, mode, setMode]);
+  ), [goToTab, handleLogout, openNotif, goMovements, goOrders, showToast, push, mode, setMode]);
 
   // Renders a stack entry. `onBack` is StackHost's animated dismissal so the
   // hardware/header back button and the swipe gesture share one transition.
@@ -348,7 +351,10 @@ export default function App() {
 // active palette so dark mode paints the whole screen (incl. notch area) black.
 function Shell({ onboarded, setOnboarded }) {
   const C = useTheme();
-  const { mode } = useThemeMode();
+  const { mode, setMode } = useThemeMode();
+  // The onboarding/login screens are designed light-only (white backgrounds).
+  // Force the light theme whenever they're shown so dark text never turns white.
+  useEffect(() => { if (!onboarded) setMode('light'); }, [onboarded, setMode]);
   return (
     <>
       <StatusBar barStyle={mode === 'dark' ? 'light-content' : 'dark-content'} backgroundColor={C.bg} />
